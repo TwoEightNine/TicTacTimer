@@ -1,8 +1,8 @@
 # Tic Tac Timer
 
-A pocket-sized interval workout timer with a beeper, a 128x64 OLED and a single button. It also has a couple of games. It runs on an ESP32-C3 from a small Li-Po battery.
+A DIY, open-source, pocket-sized HIIT interval workout timer built on an ESP32-C3 with Arduino. It has a 128x64 SSD1306 OLED, a buzzer and a single button, runs from a small Li-Po battery, and includes a couple of games.
 
-<img src="photo.png" alt="Tic Tac Timer board" width="500">
+<img src="photo.png" alt="Tic Tac Timer: ESP32-C3 perfboard build with OLED screen, buzzer, push button, Li-Po battery, USB-C charger and power switch" width="500">
 
 ## What it is
 
@@ -16,7 +16,7 @@ Later I found it interesting to build a screen-based architecture on top of it a
 
 The first version fit in a Tic Tac box. It's now larger than a Tic Tac box and has no case, but the idea is the same.
 
-## Features
+## Workout timer and game features
 
 - **Workout timer**: a 5-second countdown, then 24 s work / 10 s rest rounds until you stop it. It beeps at the start of every work and rest period, chirps at 1/3 and 2/3 of the work period, and counts down the last seconds of rest. The screen is inverted during rest so you can tell the two apart at a glance.
 - **Flappy**: a one-button Flappy Bird–style game.
@@ -24,7 +24,7 @@ The first version fit in a Tic Tac box. It's now larger than a Tic Tac box and h
 - **Gallery**: looping full-screen animations.
 - **About**: a link to this repository.
 
-## Controls
+## One-button controls
 
 Everything is driven by one button. A press is classified when you release it:
 
@@ -45,9 +45,9 @@ Everything is driven by one button. A press is classified when you release it:
 
 The workout intervals are currently set at compile time: see the `ACTIVITY_*_DURATION` constants in [src/screens/WorkoutScreen.cpp](src/screens/WorkoutScreen.cpp).
 
-## Hardware
+## Wiring and parts list (ESP32-C3 + SSD1306 OLED)
 
-<img src="circuit.png" alt="Circuit" width="600">
+<img src="circuit.png" alt="Hand-drawn wiring diagram: ESP32-C3 connected to an I2C OLED (GPIO 8, 9), button (GPIO 7), transistor-driven buzzer (GPIO 21), LX-LBC3 charger, Li-Po battery and power switch" width="600">
 
 | Part | Notes |
 |------|-------|
@@ -69,7 +69,7 @@ The workout intervals are currently set at compile time: see the `ACTIVITY_*_DUR
 | 5V | LX-LBC3 5 V output, buzzer + |
 | 3V3 | OLED VCC, button |
 
-## Building and flashing
+## Build and flash the ESP32-C3 firmware
 
 ### Prebuilt firmware
 
@@ -177,6 +177,20 @@ The gallery plays animations stored as full-screen frames: 128x64 pixels, 1 bit 
    ```
 
 5. **Build and flash.** In the gallery, a short click switches to the next animation.
+
+## FAQ
+
+### How do I change the work and rest intervals?
+
+Edit `ACTIVITY_WORKOUT_DURATION` (24 s by default), `ACTIVITY_REST_DURATION` (10 s) and `ACTIVITY_INIT_DURATION` (the 5 s countdown) in [src/screens/WorkoutScreen.cpp](src/screens/WorkoutScreen.cpp), then build and flash again. Keep work plus rest at 255 seconds or less.
+
+### Which ESP32-C3 boards work?
+
+Any ESP32-C3 board that exposes GPIO 7, 8, 9 and 21, plus 5V, 3V3 and GND. See the [wiring table](#wiring-and-parts-list-esp32-c3--ssd1306-oled).
+
+### Can I use an SSD1309 display?
+
+Yes. A 128x64 I2C SSD1309 is driven by the same Adafruit SSD1306 library. The firmware expects address `0x3C`.
 
 ## License
 
